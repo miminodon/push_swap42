@@ -6,7 +6,7 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 20:21:46 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/09 20:55:41 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/09 20:57:58 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ int	main(int argc, char **argv)
 		return (write(2, "Error\n", 6), 1);
 
 	/* apres avoir verifie les duplicatas et les nb sont valides, on cree la stack a */
+	/* a voir cependant comment determiner ou et quand demarre le parsing pour les options bench & stategy */
 	while (argv[i])
 	{
 		create_stack(ft_atol(argv[i]), &a);
