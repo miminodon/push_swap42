@@ -1,23 +1,43 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 20:21:46 by mgodard           #+#    #+#             */
+/*   Updated: 2026/12/09 20:55:41 by mgodard          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	main(int argc, char **argv)
 {
 	int	i;
+	t_stack *a;
 
 	i = 1;
 	while (argc > i)
 	{
-		if (!is_valid_number(argv[i]) || !is_valid_range(argv[i]))
+		if (!is_valid_number(argv[i]))
         {
             write(2, "Error\n", 6);
             return (1);
         }
 		i++;
 	}
-	if (has_duplicates(argv))
-    {
-        write(2, "Error\n", 6);
-        return (1);
-    }
+	if (!is_in_range(argv))
+		return (write(2, "Error\n", 6), 1);
+
+	/* apres avoir verifie les duplicatas et les nb sont valides, on cree la stack a */
+	while (argv[i])
+	{
+		create_stack(ft_atol(argv[i]), &a);
+		if (!a)
+			return (write(2, "Error\n", 6), 1);
+		i++;
+	}
 	return (0);
 }
+

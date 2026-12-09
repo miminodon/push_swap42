@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   options.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 20:21:51 by mgodard           #+#    #+#             */
+/*   Updated: 2026/12/09 20:21:52 by mgodard          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	choose_strategy(const char *str)
@@ -15,13 +27,6 @@ int	choose_strategy(const char *str)
 	return (0);
 }
 
-int	is_bench(const char *str)
-{
-	if (!str)
-		return (0);
-	return (!ft_strcmp("--bench", str));
-}
-
 // pouvoir recuperer plusieurs infos par fonction -> parametre par adresse
 int parse_options(int argc, char **argv, int *strategy, int *bench)
 {
@@ -31,19 +36,17 @@ int parse_options(int argc, char **argv, int *strategy, int *bench)
 	*strategy = 0;
 	*bench = 0;
 
-	while (argc > i && argv[i][0] == '-' && argv[i][1] == '-')
+	while (argv[i] && (argv[i][0] == '-' && argv[i][1] == '-'))
 	{
-		if (is_bench(argv[i]) && !*bench)
+		if (!ft_strcmp("--bench", argv[i]) && !*bench)
 			*bench = 1;
 		else if	(choose_strategy(argv[i]) && !*strategy)
 			*strategy = choose_strategy(argv[i]);
 		else
-		{
-			write(2, "Error\n", 6);
-			return (1);
-		}
+			return (write(2, "Error\n", 6), 0);
 		i++;
 	}
+	return (1);
 }
 
 int	main(int argc, char **argv)
