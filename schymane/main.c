@@ -5,6 +5,8 @@
 int	main(int argc, char **argv)
 {
 	t_stack	*a;
+	t_stack	*b = ft_lstnew(5);
+	ft_lstadd_back(&b, ft_lstnew(9));
 	int		i;
 	int		strategy;
 	int		bench;
@@ -19,14 +21,18 @@ int	main(int argc, char **argv)
 		return (write(2, "Error\n", 6), 1);
 	index_stack(a);
 	/* pour tests */
-	swap_a(&a);
+	// swap_a(&a);
+	push_a(&a, &b);
 	t_stack	*t = a;
-	while (t)
+	t_stack	*p = b;
+	// while (t && p)
 	{
-		printf("%d\n", t->value);
+		printf("%d\t%d\n", t->value, p->value);
 		t = t->next;
+		p = p->next;
+		printf("%d\t%d\nA\tB\n", t->value, p->value);
 	}
-	ft_lstdelone(t);
+	ft_lstclear(&b);
 	ft_lstclear(&a);
 	return (0);
 }
