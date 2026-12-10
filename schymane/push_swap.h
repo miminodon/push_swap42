@@ -8,6 +8,7 @@
 
 typedef struct s_stack
 {
+	struct s_stack	*prev;
 	int				value;
 	int				index;
 	struct s_stack	*next;
@@ -32,5 +33,6 @@ int			is_sorted(t_stack *a);
 int			stack_size(t_stack *a);
 int			swap_a(t_stack **a);
 int			push_a(t_stack **a, t_stack **b);
+int			rotate_a(t_stack **a);
 
 #endif

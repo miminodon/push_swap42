@@ -9,13 +9,14 @@ t_stack	*ft_lstnew(int nb)
 	node = malloc(sizeof(t_stack));
 	if (!node)
 		return (NULL);
+	node->prev = NULL;
 	node->value = nb;
 	/* init index */
 	node->index = 0;
 	node->next = NULL;
 	return (node);
 }
-
+/* obligatory doubly linked list pour faire les mouvements */
 void	ft_lstadd_back(t_stack **stk, t_stack *new)
 {
 	if (!stk || !new)
@@ -23,7 +24,10 @@ void	ft_lstadd_back(t_stack **stk, t_stack *new)
 	if (!*stk)
 		*stk = new;
 	else
+	{
+		new->prev = ft_lstlast(*stk);
 		ft_lstlast(*stk)->next = new;
+	}
 }
 
 /* il faut partager les erreurs à make_stack et définir qui

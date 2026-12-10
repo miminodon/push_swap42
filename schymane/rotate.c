@@ -1,4 +1,7 @@
 #include "push_swap.h"
 
-/* todo */
+int	rotate_a(t_stack **a)
+{
+	
+}
 

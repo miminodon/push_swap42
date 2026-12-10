@@ -12,7 +12,11 @@ int	swap_a(t_stack **a)
 	next = (*a)->next;
 	nav = next->next;
 	next->next = current;
+	next->prev = NULL;
 	current->next = nav;
+	current->prev = next;
+	if (nav)
+		nav->prev = current;
 	*a = next;
 	return (1);
 }
