@@ -4,18 +4,16 @@ int	swap_a(t_stack **a)
 {
 	t_stack	*next;
 	t_stack	*current;
-	t_stack	*temp;
+	t_stack	*nav;
 
-	if (!*a)
+	if (!*a || !(*a)->next)
 		return (0);
 	current = *a;
 	next = (*a)->next;
-	if (!next)
-		return (0);
-	temp = current;
-	current = next;
-	next = temp;
-	ft_lstdelone(temp);
+	nav = next->next;
+	next->next = current;
+	current->next = nav;
+	*a = next;
 	return (1);
 }
 
