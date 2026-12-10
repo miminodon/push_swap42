@@ -30,5 +30,6 @@ double		compute_disorder(t_stack *a);
 void		index_stack(t_stack *a);
 int			is_sorted(t_stack *a);
 int			stack_size(t_stack *a);
+int			swap_a(t_stack **a);
 
 #endif

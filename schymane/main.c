@@ -19,13 +19,14 @@ int	main(int argc, char **argv)
 		return (write(2, "Error\n", 6), 1);
 	index_stack(a);
 	/* pour tests */
-	/* 	t_stack	*t = a;
-		while (t)
-		{
-			printf("%d ", t->value);
-			t = t->next;
-		}
-		ft_lstclear(&t); */
+	t_stack	*t = a;
+	swap_a(&a);
+	while (t)
+	{
+		printf("%d\n", t->value);
+		t = t->next;
+	}
+	ft_lstdelone(t);
 	ft_lstclear(&a);
 	return (0);
 }
