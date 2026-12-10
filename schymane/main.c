@@ -1,44 +1,23 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 20:21:46 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/10 10:35:14 by mgodard          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
+/* Point d'entrée provisoire : préparation et libération uniquement.
+ * TODO : revoir l'intégration, puis ajouter les opérations et le tri. */
 int	main(int argc, char **argv)
 {
-	int	i;
-	t_stack *a;
+	t_stack	*a;
+	int		i;
+	int		strategy;
+	int		bench;
 
-	i = 1;
-	while (argc > i)
-	{
-		if (!is_valid_number(argv[i]))
-        {
-            write(2, "Error\n", 6);
-            return (1);
-        }
-		i++;
-	}
-	if (!is_in_range(argv))
+	if (argc == 1)
+		return (0);
+	i = parse_options(argc, argv, &strategy, &bench);
+	if (i == -1)
 		return (write(2, "Error\n", 6), 1);
-
-	/* apres avoir verifie les duplicatas et les nb sont valides, on cree la stack a */
-	/* a voir cependant comment determiner ou et quand demarre le parsing pour les options bench & stategy */
-	while (argv[i])
-	{
-		create_stack(ft_atol(argv[i]), &a);
-		if (!a)
-			return (write(2, "Error\n", 6), 1);
-		i++;
-	}
+	a = make_stack(argv + i);
+	if (!a)
+		return (write(2, "Error\n", 6), 1);
+	index_stack(a);
+	ft_lstclear(&a);
 	return (0);
 }
-
