@@ -1,38 +1,33 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 20:22:05 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/09 20:22:06 by mgodard          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
 # include <unistd.h>
-# include "ft_printf.h"
 # include <stdlib.h>
 # include <limits.h>
 
 typedef struct s_stack
 {
-    struct s_stack      *next;
-    int                 index;
-    int                 value;
-}   t_stack;
+	int				value;
+	int				index;
+	struct s_stack	*next;
+} t_stack;
 
-double	compute_disorder(t_stack *a);
-void	index_stack(t_stack *a);
-int	    is_sorted(t_stack *a);
-int	    stack_size(t_stack *a);
-int	    is_valid_number(const char *str);
-int	    is_valid_range(const char *str);
-int	    has_duplicates(char **argv);
-int	    choose_strategy(const char *str);
-int	    is_bench(const char *str);
+int			ft_strcmp(const char *input, const char *option);
+int			choose_strategy(const char *str);
+int			parse_options(int argc, char **argv, int *strategy, int *bench);
+int			is_valid_number(const char *str);
+long int	ft_atol(const char *str);
+int	create_lst(long nb, t_stack **stk);
+t_stack		*make_stack(char **argv);
+t_stack		*ft_lstnew(int nb);
+t_stack		*ft_lstlast(t_stack *stk);
+void		ft_lstadd_back(t_stack **stk, t_stack *new);
+void		ft_lstadd_front(t_stack **stk, t_stack *new);
+void		ft_lstdelone(t_stack *stk);
+void		ft_lstclear(t_stack **stk);
+double		compute_disorder(t_stack *a);
+void		index_stack(t_stack *a);
+int			is_sorted(t_stack *a);
+int			stack_size(t_stack *a);
 
 #endif

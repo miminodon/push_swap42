@@ -1,24 +1,18 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   create_stack.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 20:21:40 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/09 20:48:33 by mgodard          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
-t_stack	*ft_lstlast(t_stack *pile)
+/* On initialise de la mémoire qu'on a pas mis à zéro donc pb car index reste indéfini */
+t_stack	*ft_lstnew(int nb)
 {
-	if (!pile)
+	t_stack	*node;
+
+	node = malloc(sizeof(t_stack));
+	if (!node)
 		return (NULL);
-	while (pile->next != NULL)
-		pile = pile->next;
-	return (pile);
+	node->value = nb;
+	/* init index */
+	node->index = 0;
+	node->next = NULL;
+	return (node);
 }
 
 void	ft_lstadd_back(t_stack **stk, t_stack *new)
@@ -31,42 +25,53 @@ void	ft_lstadd_back(t_stack **stk, t_stack *new)
 		ft_lstlast(*stk)->next = new;
 }
 
-void	ft_lstclear(t_stack **stk)
+/* il faut partager les erreurs à make_stack et définir qui libère la pile quand erreur 
+pb vient donc du type void -> int : 0 échec et 1 réussite */
+int	create_lst(long nb, t_stack **stk)
 {
-	t_stack	*next;
+	t_stack	*node;
+	t_stack	*nav;
 
+	/* ajout protection */
 	if (!stk)
-		return ;
-	while (*stk)
+		return (0);
+	nav = *stk;
+	if (nb > INT_MAX || nb < INT_MIN)
+	/* make_stack va libérer la pile quand erreur donc on peut juste mettre un retour qui signale erreur */
+		return (0);
+	while (nav)
 	{
-		next = (*stk)->next;
-		ft_lstdelone(*stk);
-		*stk = next;
+		/* soustraction inutile quand on veut juste vérifier une égalité */
+		if (nb == nav->value)
+			return (0);
+		nav = nav->next;
 	}
-	*stk = NULL;
-}
-
-t_stack	*ft_lstnew(int nb)
-{
-	t_stack	*node;
-
-	node = malloc(sizeof(t_stack));
-	if (!node)
-		return (NULL);
-	node->value = nb;
-	node->next = NULL;
-	return (node);
-}
-
-void	create_stack(long nb, t_stack **stk)
-{
-	t_stack	*node;
-
 	node = ft_lstnew(nb);
 	if (!node)
-	{
-		ft_lstclear(stk);
-		return ;
-	}
+		return (0);
 	ft_lstadd_back(stk, node);
+	return (1);
+}
+
+/* argv pointe sur le premier nombre, pas sur le nom du programme -> stop à la première erreur. */
+t_stack	*make_stack(char **argv)
+{
+	size_t	i;
+	t_stack	*stk;
+
+	i = 0;
+	stk = NULL;
+	/* add security */
+	if (!argv)
+		return (NULL);
+	while (argv[i])
+	{
+		if (!is_valid_number(argv[i]))
+			return (ft_lstclear(&stk), NULL);
+		/* libération de la pile */
+		if (!create_lst(ft_atol(argv[i]), &stk))
+			return (ft_lstclear(&stk), NULL);
+		i++;
+	}
+	return (stk);
 }
