@@ -18,6 +18,14 @@ int	main(int argc, char **argv)
 	if (!a)
 		return (write(2, "Error\n", 6), 1);
 	index_stack(a);
+	/* pour tests */
+	/* 	t_stack	*t = a;
+		while (t)
+		{
+			printf("%d ", t->value);
+			t = t->next;
+		}
+		ft_lstclear(&t); */
 	ft_lstclear(&a);
 	return (0);
 }

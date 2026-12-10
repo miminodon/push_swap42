@@ -3,6 +3,7 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <stdio.h>
 # include <limits.h>
 
 typedef struct s_stack
@@ -17,7 +18,7 @@ int			choose_strategy(const char *str);
 int			parse_options(int argc, char **argv, int *strategy, int *bench);
 int			is_valid_number(const char *str);
 long int	ft_atol(const char *str);
-int	create_lst(long nb, t_stack **stk);
+int			create_lst(long nb, t_stack **stk);
 t_stack		*make_stack(char **argv);
 t_stack		*ft_lstnew(int nb);
 t_stack		*ft_lstlast(t_stack *stk);

@@ -1,6 +1,7 @@
 #include "push_swap.h"
 
-/* On initialise de la mémoire qu'on a pas mis à zéro donc pb car index reste indéfini */
+/* On initialise de la mémoire qu'on a pas mis à
+zéro donc pb car index reste indéfini */
 t_stack	*ft_lstnew(int nb)
 {
 	t_stack	*node;
@@ -25,8 +26,9 @@ void	ft_lstadd_back(t_stack **stk, t_stack *new)
 		ft_lstlast(*stk)->next = new;
 }
 
-/* il faut partager les erreurs à make_stack et définir qui libère la pile quand erreur 
-pb vient donc du type void -> int : 0 échec et 1 réussite */
+/* il faut partager les erreurs à make_stack et définir qui
+libère la pile quand erreur pb vient donc du type void -> int :
+0 échec et 1 réussite */
 int	create_lst(long nb, t_stack **stk)
 {
 	t_stack	*node;
@@ -37,7 +39,8 @@ int	create_lst(long nb, t_stack **stk)
 		return (0);
 	nav = *stk;
 	if (nb > INT_MAX || nb < INT_MIN)
-	/* make_stack va libérer la pile quand erreur donc on peut juste mettre un retour qui signale erreur */
+	/* make_stack va libérer la pile quand erreur donc on peut
+	juste mettre un retour qui signale erreur */
 		return (0);
 	while (nav)
 	{
@@ -53,7 +56,8 @@ int	create_lst(long nb, t_stack **stk)
 	return (1);
 }
 
-/* argv pointe sur le premier nombre, pas sur le nom du programme -> stop à la première erreur. */
+/* argv pointe sur le premier nombre, pas sur le nom du programme 
+-> stop à la première erreur. */
 t_stack	*make_stack(char **argv)
 {
 	size_t	i;
