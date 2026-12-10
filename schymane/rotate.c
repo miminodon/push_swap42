@@ -22,5 +22,7 @@ int	rotate_a(t_stack **a)
 		last->prev = NULL;
 		/* il faut tout reverse j'ai pas fini car wow a demain */
 	}
+	/* mettre le pointeur de a au premier node du stack 
+	peut etre en revenant en arriere?? */
 }
 
