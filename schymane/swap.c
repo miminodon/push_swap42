@@ -6,7 +6,7 @@ int	swap_a(t_stack **a)
 	t_stack	*current;
 	t_stack	*nav;
 
-	if (!*a || !(*a)->next)
+	if (!a || !*a || !(*a)->next)
 		return (0);
 	/* current = a[0] */
 	current = *a;
