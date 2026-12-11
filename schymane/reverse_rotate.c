@@ -1,4 +1,23 @@
 #include "push_swap.h"
 
-/* todo */
+int	reverse_rotate(t_stack **a)
+{
+	t_stack	*aa;
+	t_stack	*dd;
+	t_stack	*cc;
+
+	if (!a || !*a || !(*a)->next)
+		return (0);
+	aa = *a;
+	dd = ft_lstlast(*a);
+	if (aa->next == dd)
+		return (swap_a(a));
+	cc = dd->prev;
+	dd->next = aa;
+	dd->prev = NULL;
+	aa->prev = dd;
+	cc->next = NULL;
+	*a = dd;
+	return (1);
+}
 

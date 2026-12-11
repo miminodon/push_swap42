@@ -34,5 +34,6 @@ int			stack_size(t_stack *a);
 int			swap_a(t_stack **a);
 int			push_a(t_stack **a, t_stack **b);
 int			rotate_a(t_stack **a);
+int			reverse_rotate(t_stack **a);
 
 #endif

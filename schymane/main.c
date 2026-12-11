@@ -19,12 +19,14 @@ int	main(int argc, char **argv)
 		return (write(2, "Error\n", 6), 1);
 	index_stack(a);
 	/* TESTS */
-	t_stack	*b = ft_lstnew(4);
-	ft_lstadd_back(&b, ft_lstnew(583));
-	ft_lstadd_back(&b, ft_lstnew(16));
+	t_stack	*b = ft_lstnew(0);
+	ft_lstadd_back(&b, ft_lstnew(1));
+	ft_lstadd_back(&b, ft_lstnew(2));
+	ft_lstadd_back(&b, ft_lstnew(3));
 	swap_a(&a);
 	push_a(&a, &b);
 	rotate_a(&a);
+	reverse_rotate(&a);
 	t_stack	*t = a;
 	t_stack	*p = b;
 	while (t && p)
