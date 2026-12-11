@@ -19,3 +19,15 @@ void	ft_lstadd_front(t_stack **lst, t_stack *new)
 	new->next = *lst;
 	*lst = new;
 }
+
+/* new version with prev*/
+void	ft_lstadd_front(t_stack **lst, t_stack *new)
+{
+	if (!lst || !new)
+		return ;
+	new->prev = NULL;
+	new->next = *lst;
+	if (*lst)
+		(*lst)->prev = new;
+	*lst = new;
+}

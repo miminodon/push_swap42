@@ -39,6 +39,9 @@ long int	ft_atol(const char *str)
 	while (str[i] && str[i] >= '0' && str[i] <= '9')
 	{
 		nbr = (nbr * 10) + (str[i] - '0');
+		/* fixed limits */
+		if (nbr * sig < INT_MIN || nbr * sig > INT_MAX)
+			return (nbr * sig);
 		i++;
 	}
 	return (nbr * sig);
