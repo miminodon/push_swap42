@@ -21,3 +21,12 @@ int	reverse_rotate(t_stack **a)
 	return (1);
 }
 
+int	reverse_rotate_a_b(t_stack **a, t_stack **b)
+{
+	int ra;
+	int	rb;
+	
+	ra = reverse_rotate(a);
+	rb += reverse_rotate(b);
+	return (ra + rb);
+}

@@ -36,5 +36,6 @@ int			push(t_stack **a, t_stack **b);
 int			rotate_a(t_stack **a);
 int			reverse_rotate(t_stack **a);
 unsigned int	ft_lstsize(t_stack *stk);
+int			reverse_rotate_a_b(t_stack **a);
 
 #endif
