@@ -2,16 +2,21 @@
 
 int	rotate_a(t_stack **a)
 {
-	t_stack	*current;
-	t_stack	*last;
+	t_stack	*aa;
+	t_stack	*dd;
+	t_stack	*bb;
 
-	if (!a || !*a || (*a)->next)
+	if (!a || !*a || !(*a)->next)
 		return (0);
-	current = *a;
-	last = ft_lstlast(*a);
-	if (current->next == last)
+	aa = *a;
+	dd = ft_lstlast(*a);
+	if (aa->next == dd)
 		return (swap_a(a));
-	rotate_inner_box(current, last);
+	bb = aa->next;
+	aa->prev = dd;
+	aa->next = NULL;
+	bb->prev = NULL;
+	dd->next = aa;
+	*a = bb;
 	return (1);
-
 }
