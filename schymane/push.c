@@ -1,22 +1,25 @@
 #include "push_swap.h"
 
-int	push_a(t_stack **a, t_stack **b)
+int	push(t_stack **receive, t_stack **pushing)
 {
-	t_stack	*one;
-	t_stack	*next_one;
-	t_stack	*two;
-	t_stack	*next_two;
+	t_stack	*left;
+	t_stack	*right;
+	t_stack	*scnd_right;
 
-	if (!b || !*b)
+	if (!pushing || !*pushing)
 		return (0);
-	one = *a;
-	two = *b;
-	next_two = two->next;
-	next_one = one->next;
-	one->next = next_two;
-	two->next = next_one;
-	*a = two;
-	*b = one;
+	left = *receive;
+	right = *pushing;
+	scnd_right = (*pushing)->next;
+
+	right->next = left;
+	if (left)
+		left->prev = right;
+	right->prev = NULL;
+	*receive = right;
+	if (scnd_right)
+		scnd_right->prev = NULL;
+	*pushing = scnd_right;
 	return (1);
 }
 

@@ -38,3 +38,18 @@ void	ft_lstclear(t_stack **stk)
 	}
 	*stk = NULL;
 }
+
+unsigned int	ft_lstsize(t_stack *stk)
+{
+	unsigned int	i;
+
+	i = 0;
+	if (!stk)
+		return (0);
+	while (stk)
+	{
+		stk = stk->next;
+		i++;
+	}
+	return (i);
+}
