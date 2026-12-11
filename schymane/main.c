@@ -22,15 +22,16 @@ int	main(int argc, char **argv)
 	index_stack(a);
 	/* pour tests */
 	// swap_a(&a);
-	push_a(&a, &b);
+	// push_a(&a, &b);
+	rotate_a(&a);
 	t_stack	*t = a;
 	t_stack	*p = b;
 	// while (t && p)
 	{
 		printf("%d\t%d\n", t->value, p->value);
 		t = t->next;
-		p = p->next;
-		printf("%d\t%d\nA\tB\n", t->value, p->value);
+		// p = p->next;
+		// printf("%d\t%d\nA\tB\n", t->value, p->value);
 	}
 	ft_lstclear(&b);
 	ft_lstclear(&a);
