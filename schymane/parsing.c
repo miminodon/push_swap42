@@ -20,7 +20,6 @@ int	is_valid_number(const char *str)
 	return (1);
 }
 
-/* conversion non sécurisée sur les très longues chaînes */
 long int	ft_atol(const char *str)
 {
 	long long	nbr;

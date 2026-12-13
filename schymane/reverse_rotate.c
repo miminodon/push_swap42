@@ -31,5 +31,5 @@ int	reverse_rotate_a_b(t_stack **a, t_stack **b)
 	rb = reverse_rotate(b);
 	/* maybe return (ra || rb) so it follows our logic
 	 * 0 : no movement | 1 : movement done */
-	return (ra || rb);;
+	return (ra || rb);
 }

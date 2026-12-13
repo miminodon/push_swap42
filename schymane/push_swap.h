@@ -38,6 +38,12 @@ int			rotate_a(t_stack **a);
 int			reverse_rotate(t_stack **a);
 int			reverse_rotate_a_b(t_stack **a, t_stack **b);
 /* lstsize inutile si on a deja stack_size */
-unsigned int	ft_lstsize(t_stack *stk);
-
+/*	medium */
+int			ft_sqrt(int n);
+int			find_chunk(t_stack *a, int min, int max);
+void		move_to_top(t_stack **a, int pos);
+void		push_chunk(t_stack **a, t_stack **b, int min, int max);
+void		push_all_chunks(t_stack **a, t_stack **b);
+void		return_to_a(t_stack **a, t_stack **b);
+void		medium_sort(t_stack **a, t_stack **b);
 #endif
