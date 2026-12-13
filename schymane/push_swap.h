@@ -35,9 +35,9 @@ int			swap_a(t_stack **a);
 int			push(t_stack **a, t_stack **b);
 int			rotate_a(t_stack **a);
 /* t_stack b forgotten in reverse_rotate prototype */
+int			reverse_rotate(t_stack **a);
 int			reverse_rotate_a_b(t_stack **a, t_stack **b);
 /* lstsize inutile si on a deja stack_size */
 unsigned int	ft_lstsize(t_stack *stk);
-int			reverse_rotate_a_b(t_stack **a);
 
 #endif

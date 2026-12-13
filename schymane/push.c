@@ -6,8 +6,8 @@ int	push(t_stack **receive, t_stack **pushing)
 	t_stack	*right;
 	t_stack	*scnd_right;
 
-	/* add security if receive null */
-	if (!receive || !*receive || !pushing || !*pushing)
+	/* add security */
+	if (!receive || !pushing || !*pushing)
 		return (0);
 	left = *receive;
 	right = *pushing;

@@ -142,7 +142,8 @@ void	medium_sort(t_stack **a, t_stack **b)
 {
 	if (!a || !b || !*a)
 		return ;
-	/* Verifier si A est deja triee */
-	/* Transferer tous les chunks vers B */
-	/* Reconstruire A */
+	if (is_sorted(*a))
+		return ;
+	push_all_chunks(a, b);
+	return_to_a(a, b);
 }
