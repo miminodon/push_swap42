@@ -1,32 +1,55 @@
 #include "push_swap.h"
 
-int	insertion_sort(t_stack **a)
-{
-	t_stack	*current;
-	t_stack	*next;
+// int	insertion_sort(t_data *data)
+// {
+// /* comparer index deux premiers node + dernier */
+// /* push b deux elem puis tri et insert en fonction de ce sur quoi on tombe */
+// 	t_stack	*left;
+// 	t_stack	*right;
 
-	current = *a;
-	next = (*a)->next;
-	index_stack(current);
-	while (next && current)
+// 	left = data->a;
+// 	right = data->b;
+// 	while (left)
+// 	{
+// 		if (left->index > left->next->index)
+// 		{
+// 			if (ft_lstlast(left->value) < left->index)
+// 		}
+// 	}
+// }
+
+int	selection_sort(t_data *data)
+{
+	t_stack	*left;
+	t_stack	*right;
+	int	index_max;
+	int	index_min;
+
+	left = data->a;
+	right = data->b;
+	index_max = stack_size(data->a) - 1;
+	index_min = 0;
+	/* chercher le plus petit node */
+	while (index_min <= index_max)
 	{
-		if (next->index < current->index)
-			swap
+		if (index_max == left->index)
+		{
+			move_to_top(data, find_chunk(data->a, index_min, index_max), 'a');
+			pb(data);
+			index_min++;
+			left = data->a;
+		}
+		left = left->next;
 	}
-	/* comparer les index entre eux */
-	/* commencer a current[1] */
-	/* des si current[1] < current[0]: swap */
-	/* tant que current != NULL on continue */
-	/* AU SECOURS C QUOI CE TRUC */
-}
-
-
-int	selection_sort(t_stack **a)
-{
-	t_stack	*b;
-
-	b = NULL;
-	
+	while (index_min == right->index)
+	{
+		pa(data);
+		index_min--;
+		right->next;
+	}
+	if (stack_size(data->a) != index_max + 1);
+		return (0);
+	return (1);
 }
 
 /* NEW ARCHITECTURE

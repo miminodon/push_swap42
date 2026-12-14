@@ -62,7 +62,7 @@ void		index_stack(t_stack *a);
 int			is_sorted(t_stack *a);
 int			stack_size(t_stack *a);
 int			swap_a(t_stack **a);
-int			push(t_stack **a, t_stack **b);
+int			push(t_stack **receive, t_stack **pushing);
 int			rotate_a(t_stack **a);
 /* t_stack b forgotten in reverse_rotate prototype */
 int			reverse_rotate(t_stack **a);
