@@ -30,28 +30,49 @@ int	find_chunk(t_stack *a, int min, int max)
     return (-1);
 }
 
+/* choisit instruction en fonction pile et signe pos */
+static void	rotate_selected(t_data *data, char pile, int pos)
+{
+	if (pile == 'a')
+	{
+		if (pos > 0)
+			ra(data);
+		else
+			rra(data);
+	}
+	else
+	{
+		if (pos > 0)
+			rb(data);
+		else
+			rrb(data);
+	}
+}
+
 /* Déplacer le nœud situé à cette position vers le sommet 
  * t_stack **a car nous allons réellement modifier la tête de la pile 
- * 13/12, 23h47 : opti */
-void	move_to_top(t_stack **a, int pos)
+ * 13/12, 23h47 : opti
+ * 14/12, 00h55 : adaptation avec ops */
+void	move_to_top(t_data *data, int pos, char pile)
 {
 	int	size;
 
-	if (!a || !*a || pos < 0)
+	if (!data || pos < 0 || (pile != 'a' && pile != 'b'))
 		return ;
-	size = stack_size(*a);
+	if (pile == 'a')
+		size = stack_size(data->a);
+	else
+		size = stack_size(data->b);
 	if (pos >= size)
 		return ;
 	if (pos > size / 2)
 		pos -= size;
-	while (pos > 0)
+	while (pos)
 	{
-		rotate_a(a);
-		pos--;
-	}
-	while (pos < 0)
-	{
-		reverse_rotate(a);
-		pos++;
+		rotate_selected(data, pile, pos);
+		if (pos > 0)
+			pos--;
+		else
+			pos++;
 	}
 }

@@ -1,70 +1,67 @@
 #include "push_swap.h"
 
+/* 14/12, 00h59 : adaptation ops */
+
 /* permet de déplacer un groupe d'éléments précis */
-void	push_chunk(t_stack **a, t_stack **b, int min, int max)
+static void	push_chunk(t_data *data, int min, int max)
 {
 	int	pos;
 
-	if (!a || !b)
-		return ;
-	pos = find_chunk(*a, min, max);
+	pos = find_chunk(data->a, min, max);
 	while (pos != -1)
 	{
-		move_to_top(a, pos);
-		push(b, a);
-		pos = find_chunk(*a, min, max);
+		move_to_top(data, pos, 'a');
+		pb(data);
+		pos = find_chunk(data->a, min, max);
 	}
 }
 
 /* permet de déplacer tous les groupes */
-void	push_all_chunks(t_stack **a, t_stack **b)
+static void	push_all_chunks(t_data *data)
 {
 	int	size;
 	int	chunk_size;
 	int	min;
 	int	max;
 
-	if (!a || !b || !*a)
-		return ;
-	size = stack_size(*a);
+	size = stack_size(data->a);
 	chunk_size = ft_sqrt(size);
 	min = 0;
-	max = chunk_size;
 	while (min < size)
 	{
-		push_chunk(a, b, min, max);
-        min += chunk_size;
-        max += chunk_size;
+		max = min + chunk_size;
+		if (max > size)
+			max = size;
+		push_chunk(data, min, max);
+		min = max;
 	}
 }
 
 /* récupère les éléments dans B dans l'ordre décroissant */
-void	return_to_a(t_stack **a, t_stack **b)
+static void	return_to_a(t_data *data)
 {
 	int	pos;
 	int	target;
 
-	if (!a || !b)
-		return ;
-	target = stack_size(*b) - 1;
-	while (*b)
+	target = stack_size(data->b) - 1;
+	while (target >= 0)
 	{
-		pos = find_chunk(*b, target, target + 1);
+		pos = find_chunk(data->b, target, target + 1);
 		if (pos == -1)
 			return ;
-		move_to_top(b, pos);
-		push(a, b);
+		move_to_top(data, pos, 'b');
+		pa(data);
 		target--;
 	}
 }
 
 /* assemblage des fonctions */
-void	medium_sort(t_stack **a, t_stack **b)
+void	medium_sort(t_data *data)
 {
-	if (!a || !b || !*a)
+	if (!data || !data->a || data->b)
 		return ;
-	if (is_sorted(*a))
+	if (is_sorted(data->a))
 		return ;
-	push_all_chunks(a, b);
-	return_to_a(a, b);
+	push_all_chunks(data);
+	return_to_a(data);
 }

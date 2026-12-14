@@ -14,6 +14,36 @@ typedef struct s_stack
 	struct s_stack	*next;
 } t_stack;
 
+/* énumérations pour instructions 
+ * enum attribue auto des valeurs entières successives à ses constantes, start from 0*/
+typedef enum e_op
+{
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_COUNT
+}	t_op;
+
+/* pour les instructions */
+typedef struct s_data
+{
+	t_stack	*a;
+	t_stack	*b;
+	double	disorder;
+	int		strategy;
+	int		bench;
+	int		total_ops;
+	int		ops[OP_COUNT];
+}	t_data;
+
 int			ft_strcmp(const char *input, const char *option);
 int			choose_strategy(const char *str);
 int			parse_options(int argc, char **argv, int *strategy, int *bench);
@@ -37,13 +67,23 @@ int			rotate_a(t_stack **a);
 /* t_stack b forgotten in reverse_rotate prototype */
 int			reverse_rotate(t_stack **a);
 int			reverse_rotate_a_b(t_stack **a, t_stack **b);
-/* lstsize inutile si on a deja stack_size */
-/*	medium */
+/* Sorting utilities */
 int			ft_sqrt(int n);
 int			find_chunk(t_stack *a, int min, int max);
-void		move_to_top(t_stack **a, int pos);
-void		push_chunk(t_stack **a, t_stack **b, int min, int max);
-void		push_all_chunks(t_stack **a, t_stack **b);
-void		return_to_a(t_stack **a, t_stack **b);
-void		medium_sort(t_stack **a, t_stack **b);
+void		move_to_top(t_data *data, int pos, char pile);
+/*	medium */
+void		medium_sort(t_data *data);
+/* instructions */
+void		pa(t_data *data);
+void		pb(t_data *data);
+void		sa(t_data *data);
+void		sb(t_data *data);
+void		ss(t_data *data);
+void		ra(t_data *data);
+void		rb(t_data *data);
+void		rr(t_data *data);
+void		rra(t_data *data);
+void		rrb(t_data *data);
+void		rrr(t_data *data);
+
 #endif
