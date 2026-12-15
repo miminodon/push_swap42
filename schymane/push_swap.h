@@ -85,5 +85,14 @@ void		rr(t_data *data);
 void		rra(t_data *data);
 void		rrb(t_data *data);
 void		rrr(t_data *data);
+/* Data */
+void		init_data(t_data *data);
+
+/* Benchmark */
+int			ft_strlen(const char *str);
+void		ft_putstr_fd(const char *s, int fd);
+void		ft_putnbr_fd(int n, int fd);
+void		print_op(t_data *data, const char *name, t_op op);
+void		print_bench(t_data *data);
 
 #endif

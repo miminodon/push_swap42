@@ -42,5 +42,3 @@ void	ft_lstclear(t_stack **stk)
 	}
 	*stk = NULL;
 }
-
-/* delete lstsize */
