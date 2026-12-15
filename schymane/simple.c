@@ -10,6 +10,7 @@ int	selection_sort(t_data *data)
 	/* si a est vide, faire basculer b en a */
 }
 
+/* pas besoin de cette fonction en vrai, on peut juste utiliser move_to_top(data, pos, 'a) */
 void	get_on_top(t_data *data, int pos)
 {
 	while (pos)
@@ -47,8 +48,13 @@ int	selection_sort(t_data *data)
 			nav = data->a;
 			pos = 0;
 		}
-		nav = nav->index;
-		pos++;
+		/* nav pointe vers un noeud tandis que nav->index est un entier */
+		/* mieux vaut éviter d'avancer dans la liste puisqu'on a réinitialisé nav et pos après pb()*/
+		else
+		{
+			nav = nav->next;
+			pos++;
+		}
 	}
 	while (data->b)
 		pa(data);
