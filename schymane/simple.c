@@ -2,35 +2,6 @@
 
 int	selection_sort(t_data *data)
 {
-	/* chercher index min */
-	/* voir sa position dans la stack */
-	/* le faire remonter en haut de la stack */
-	/* faire basculer dans la stack b */
-	/* index-- */
-	/* si a est vide, faire basculer b en a */
-}
-
-/* pas besoin de cette fonction en vrai, on peut juste utiliser move_to_top(data, pos, 'a) */
-void	get_on_top(t_data *data, int pos)
-{
-	while (pos)
-	{
-		if (pos <= (stack_size(data->a) / 2))
-		{
-			ra(data);
-			pos--;
-		}
-		else
-		{
-			rra(data);
-			pos++;
-			if (pos == stack_size(data->a))
-				pos = 0;
-		}
-	}
-}
-int	selection_sort(t_data *data)
-{
 	t_stack	*nav;
 	int		pos;
 	int		index;
@@ -42,7 +13,7 @@ int	selection_sort(t_data *data)
 	{
 		if (nav->index == index)
 		{
-			get_on_top(data, pos);
+			move_to_top(data, pos, 'a');
 			pb(data);
 			index++;
 			nav = data->a;

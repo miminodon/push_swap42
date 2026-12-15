@@ -27,7 +27,7 @@ void	rrr(t_data *data)
 	if (!data)
 		return ;
 	if (!reverse_rotate_a_b(&data->a, &data->b))
-        return ;
+		return ;
 	write(1, "rrr\n", 4);
 	data->ops[OP_RRR]++;
 	data->total_ops++;
