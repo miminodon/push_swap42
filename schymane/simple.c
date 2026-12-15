@@ -1,54 +1,57 @@
 #include "push_swap.h"
 
-// int	insertion_sort(t_data *data)
-// {
-// /* comparer index deux premiers node + dernier */
-// /* push b deux elem puis tri et insert en fonction de ce sur quoi on tombe */
-// 	t_stack	*left;
-// 	t_stack	*right;
-
-// 	left = data->a;
-// 	right = data->b;
-// 	while (left)
-// 	{
-// 		if (left->index > left->next->index)
-// 		{
-// 			if (ft_lstlast(left->value) < left->index)
-// 		}
-// 	}
-// }
-
 int	selection_sort(t_data *data)
 {
-	t_stack	*left;
-	t_stack	*right;
-	int	index_max;
-	int	index_min;
+	/* chercher index min */
+	/* voir sa position dans la stack */
+	/* le faire remonter en haut de la stack */
+	/* faire basculer dans la stack b */
+	/* index-- */
+	/* si a est vide, faire basculer b en a */
+}
 
-	left = data->a;
-	right = data->b;
-	index_max = stack_size(data->a) - 1;
-	index_min = 0;
-	/* chercher le plus petit node */
-	while (index_min <= index_max)
+void	get_on_top(t_data *data, int pos)
+{
+	while (pos)
 	{
-		if (index_max == left->index)
+		if (pos <= (stack_size(data->a) / 2))
 		{
-			move_to_top(data, find_chunk(data->a, index_min, index_max), 'a');
-			pb(data);
-			index_min++;
-			left = data->a;
+			ra(data);
+			pos--;
 		}
-		left = left->next;
+		else
+		{
+			rra(data);
+			pos++;
+			if (pos == stack_size(data->a))
+				pos = 0;
+		}
 	}
-	while (index_min == right->index)
+}
+int	selection_sort(t_data *data)
+{
+	t_stack	*nav;
+	int		pos;
+	int		index;
+
+	nav = data->a;
+	pos = 0;
+	index = 0;
+	while (data->a)
 	{
-		pa(data);
-		index_min--;
-		right->next;
+		if (nav->index == index)
+		{
+			get_on_top(data, pos);
+			pb(data);
+			index++;
+			nav = data->a;
+			pos = 0;
+		}
+		nav = nav->index;
+		pos++;
 	}
-	if (stack_size(data->a) != index_max + 1);
-		return (0);
+	while (data->b)
+		pa(data);
 	return (1);
 }
 
