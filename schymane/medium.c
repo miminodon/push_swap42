@@ -1,8 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   medium.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 19:03:35 by mgodard           #+#    #+#             */
+/*   Updated: 2026/12/15 20:17:08 by mgodard          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-/* 14/12, 00h59 : adaptation ops */
-
-/* permet de déplacer un groupe d'éléments précis */
 static void	push_chunk(t_data *data, int min, int max)
 {
 	int	pos;
@@ -16,7 +25,6 @@ static void	push_chunk(t_data *data, int min, int max)
 	}
 }
 
-/* permet de déplacer tous les groupes */
 static void	push_all_chunks(t_data *data)
 {
 	int	size;
@@ -37,7 +45,6 @@ static void	push_all_chunks(t_data *data)
 	}
 }
 
-/* récupère les éléments dans B dans l'ordre décroissant */
 static void	return_to_a(t_data *data)
 {
 	int	pos;
@@ -55,7 +62,6 @@ static void	return_to_a(t_data *data)
 	}
 }
 
-/* assemblage des fonctions */
 void	medium_sort(t_data *data)
 {
 	if (!data || !data->a || data->b)

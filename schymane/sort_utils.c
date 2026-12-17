@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_utils.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 19:04:13 by mgodard           #+#    #+#             */
+/*   Updated: 2026/12/15 19:04:14 by mgodard          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 /* Calculer la racine carrée entière du nombre d'éléments de la pile, afin de déterminer une taille de chunk initiale */

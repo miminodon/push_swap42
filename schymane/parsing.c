@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 19:03:46 by mgodard           #+#    #+#             */
+/*   Updated: 2026/12/15 20:18:26 by mgodard          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	is_valid_number(const char *str)
@@ -38,7 +50,6 @@ long int	ft_atol(const char *str)
 	while (str[i] && str[i] >= '0' && str[i] <= '9')
 	{
 		nbr = (nbr * 10) + (str[i] - '0');
-		/* fixed limits */
 		if (nbr * sig < INT_MIN || nbr * sig > INT_MAX)
 			return (nbr * sig);
 		i++;

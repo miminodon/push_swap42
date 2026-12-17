@@ -5,7 +5,12 @@ NAME = push_swap # name of the program
 CC = cc #compiler
 CFLAGS = -Werror -Wextra -Wall -fPIC # flags
 
-SOURCES = $(wildcard *.c)
+SOURCES = adaptive.c bench.c bench_utils.c complex.c \
+create_stack.c data_utils.c main.c medium.c options.c \
+parsing.c push.c push_ops.c push_swap_utils.c \
+reverse_rotate.c reverse_rotate_ops.c rotate.c \
+rotate_ops.c simple.c sort_utils.c stack_utils.c \
+swap.c swap_ops.c
 
 OBJECTS = $(SOURCES:.c=.o)
 

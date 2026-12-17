@@ -1,7 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   create_stack.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 19:03:26 by mgodard           #+#    #+#             */
+/*   Updated: 2026/12/15 20:14:15 by mgodard          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-/* On initialise de la mémoire qu'on a pas mis à
-zéro donc pb car index reste indéfini */
 t_stack	*ft_lstnew(int nb)
 {
 	t_stack	*node;
@@ -11,11 +21,11 @@ t_stack	*ft_lstnew(int nb)
 		return (NULL);
 	node->prev = NULL;
 	node->value = nb;
-	/* init index */
 	node->index = 0;
 	node->next = NULL;
 	return (node);
 }
+
 /* obligatory doubly linked list pour faire les mouvements */
 void	ft_lstadd_back(t_stack **stk, t_stack *new)
 {
@@ -38,17 +48,13 @@ int	create_lst(long nb, t_stack **stk)
 	t_stack	*node;
 	t_stack	*nav;
 
-	/* ajout protection */
 	if (!stk)
 		return (0);
 	nav = *stk;
 	if (nb > INT_MAX || nb < INT_MIN)
-	/* make_stack va libérer la pile quand erreur donc on peut
-	juste mettre un retour qui signale erreur */
 		return (0);
 	while (nav)
 	{
-		/* soustraction inutile quand on veut juste vérifier une égalité */
 		if (nb == nav->value)
 			return (0);
 		nav = nav->next;
@@ -60,8 +66,6 @@ int	create_lst(long nb, t_stack **stk)
 	return (1);
 }
 
-/* argv pointe sur le premier nombre, pas sur le nom du programme 
--> stop à la première erreur. */
 t_stack	*make_stack(char **argv)
 {
 	size_t	i;
@@ -69,14 +73,12 @@ t_stack	*make_stack(char **argv)
 
 	i = 0;
 	stk = NULL;
-	/* add security */
 	if (!argv)
 		return (NULL);
 	while (argv[i])
 	{
 		if (!is_valid_number(argv[i]))
 			return (ft_lstclear(&stk), NULL);
-		/* libération de la pile */
 		if (!create_lst(ft_atol(argv[i]), &stk))
 			return (ft_lstclear(&stk), NULL);
 		i++;

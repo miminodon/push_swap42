@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   options.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 19:03:43 by mgodard           #+#    #+#             */
+/*   Updated: 2026/12/15 20:14:49 by mgodard          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	ft_strcmp(const char *input, const char *option)
@@ -25,7 +37,6 @@ int	choose_strategy(const char *str)
 	return (0);
 }
 
-/* j'ai terminé ce que j'avais commencé */
 int	parse_options(int argc, char **argv, int *strategy, int *bench)
 {
 	int	i;
@@ -33,7 +44,6 @@ int	parse_options(int argc, char **argv, int *strategy, int *bench)
 	i = 1;
 	*strategy = 0;
 	*bench = 0;
-	/* i < argc évite les accès hors limites */
 	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
 		if (!ft_strcmp("--bench", argv[i]) && !*bench)
@@ -44,12 +54,9 @@ int	parse_options(int argc, char **argv, int *strategy, int *bench)
 			return (-1);
 		i++;
 	}
-	/* vérifie s'il reste des arguments, ce qu'on ne veut pas.
-	 * -1 permet de transférer erreur au main */
 	if (i == argc)
 		return (-1);
 	if (*strategy == 0)
 		*strategy = 4;
-	/* position du 1er arg à traiter */
 	return (i);
 }
