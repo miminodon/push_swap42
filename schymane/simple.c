@@ -6,7 +6,7 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:04:10 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/15 19:04:11 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/17 17:17:27 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,6 @@ int	selection_sort(t_data *data)
 			nav = data->a;
 			pos = 0;
 		}
-		/* nav pointe vers un noeud tandis que nav->index est un entier */
-		/* mieux vaut éviter d'avancer dans la liste puisqu'on a réinitialisé nav et pos après pb()*/
 		else
 		{
 			nav = nav->next;
