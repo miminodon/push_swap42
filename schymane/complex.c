@@ -6,11 +6,13 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:03:23 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/15 19:03:24 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/17 14:13:00 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* todo */
-
+int	radix_sorting(t_data *data)
+{
+	data->a->index & ft_binary >> i
+}

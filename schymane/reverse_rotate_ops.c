@@ -6,7 +6,7 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:03:59 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/15 19:04:00 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/17 16:45:11 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,9 +36,16 @@ void	rrb(t_data *data)
 
 void	rrr(t_data *data)
 {
+	int	ra;
+	int	rb;
+
 	if (!data)
 		return ;
-	if (!reverse_rotate_a_b(&data->a, &data->b))
+	ra = reverse_rotate(&data->a);
+	rb = reverse_rotate(&data->b);
+/* il est possible de faire l'operation
+	meme si une des deux stack est vide */
+	if (!ra && !rb)
 		return ;
 	write(1, "rrr\n", 4);
 	data->ops[OP_RRR]++;
