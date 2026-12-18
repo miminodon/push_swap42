@@ -50,7 +50,7 @@ int	radix_sorting(t_data *data)
 	int	loops;
 	int bit;
 
-	if (!data|| !data->a || !data->b)
+	if (!data|| !data->a || data->b)
 		return (0);	
 	if (is_sorted(data->a))
 		return (1);
