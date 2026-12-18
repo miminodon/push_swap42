@@ -6,18 +6,23 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:03:23 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/18 16:52:13 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/18 20:15:20 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 /* Corrections */
-/* utilisation de data->a permet examiner element sans conserver pointeur local qui risque de devenir incorrect */
-/* inversion des operations pb et ra pour bit examine pour obtenir un tri croissant */
-/* remplacement variable static int byte par int bit en param pour que radix decide quel bit examiner et node_sort gere un seul passage */
-/* deplacement tot_nodes++ en dehors de la loop pour increment seulement quand element traite */
+/* utilisation de data->a permet examiner element sans conserver 
+	pointeur local qui risque de devenir incorrect */
+/* inversion des operations pb et ra pour bit 
+	examine pour obtenir un tri croissant */
+/* remplacement variable static int byte par int bit en param pour 
+	que radix decide quel bit examiner et node_sort gere un seul passage */
+/* deplacement tot_nodes++ en dehors de la loop pour increment 
+	seulement quand element traite */
 
+/* si on garde seulement data->a, comment garder la tete de la stack? */
 static int	node_sort(t_data *data, int max_size, int bit)
 {
 	int	tot_nodes;
@@ -31,13 +36,16 @@ static int	node_sort(t_data *data, int max_size, int bit)
 				return (0);
 		}
 		else
-			ra(data);
+		{
+			if (!ra(data))
+				return (0);
+		}
 		tot_nodes++;
 	}
 	return (1);
 }
 
-int	ft_iterative_power(int nb)
+static int	ft_iterative_power(int nb)
 {
 	int i;
 
@@ -57,7 +65,7 @@ int	radix_sorting(t_data *data)
 	int bit;
 
 	if (!data|| !data->a || data->b)
-		return (0);	
+		return (0);
 	if (is_sorted(data->a))
 		return (1);
 	max_size = stack_size(data->a);

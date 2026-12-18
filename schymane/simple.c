@@ -6,12 +6,13 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:04:10 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/17 17:17:27 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/18 21:37:04 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+/* decoupage avec fonction qui trouve index + pos */
 int	selection_sort(t_data *data)
 {
 	t_stack	*nav;

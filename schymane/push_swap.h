@@ -6,7 +6,7 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:03:54 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/18 20:08:17 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/18 20:12:24 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,5 +110,7 @@ void		print_bench(t_data *data);
 /* Complex */
 int			radix_sorting(t_data *data);
 void		adaptive_sort(t_data *data);
+/* Simple */
+
 
 #endif
