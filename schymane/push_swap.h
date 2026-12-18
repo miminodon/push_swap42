@@ -6,7 +6,7 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:03:54 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/18 14:15:31 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/18 20:08:17 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,18 +86,18 @@ void		move_to_top(t_data *data, int pos, char pile);
 /*	medium */
 int			selection_sort(t_data*data);
 void		medium_sort(t_data *data);
-/* instructions */
+/* instructions // ajout int pour ops pour retour d'erreur */
 int			pa(t_data *data);
 int			pb(t_data *data);
-void		sa(t_data *data);
-void		sb(t_data *data);
-void		ss(t_data *data);
+int			sa(t_data *data);
+int			sb(t_data *data);
+int			ss(t_data *data);
 int			ra(t_data *data);
 int			rb(t_data *data);
 int			rr(t_data *data);
-void		rra(t_data *data);
-void		rrb(t_data *data);
-void		rrr(t_data *data);
+int			rra(t_data *data);
+int			rrb(t_data *data);
+int			rrr(t_data *data);
 /* Data */
 void		init_data(t_data *data);
 
@@ -109,6 +109,6 @@ void		print_op(t_data *data, const char *name, t_op op);
 void		print_bench(t_data *data);
 /* Complex */
 int			radix_sorting(t_data *data);
-void    	adaptive_sort(t_data *data);
+void		adaptive_sort(t_data *data);
 
 #endif
