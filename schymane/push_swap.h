@@ -109,5 +109,6 @@ void		print_op(t_data *data, const char *name, t_op op);
 void		print_bench(t_data *data);
 /* Complex */
 int			radix_sorting(t_data *data);
+void    	adaptive_sort(t_data *data);
 
 #endif

@@ -12,6 +12,12 @@
 
 #include "push_swap.h"
 
+/* Corrections */
+/* utilisation de data->a permet examiner element sans conserver pointeur local qui risque de devenir incorrect */
+/* inversion des operations pb et ra pour bit examine pour obtenir un tri croissant */
+/* remplacement variable static int byte par int bit en param pour que radix decide quel bit examiner et node_sort gere un seul passage */
+/* deplacement tot_nodes++ en dehors de la loop pour increment seulement quand element traite */
+
 static int	node_sort(t_data *data, int max_size, int bit)
 {
 	int	tot_nodes;

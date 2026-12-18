@@ -12,4 +12,16 @@
 
 #include "push_swap.h"
 
-/* todo */
+void    adaptive_sort(t_data *data)
+{
+    if (!data|| !data->a || data->b)
+		return ;	
+    if (is_sorted(data->a))
+		return ;
+    if (data->disorder < 0.2)
+        selection_sort(data);
+    else if (data->disorder >= 0.2 && data->disorder < 0.5)
+        medium_sort(data);
+    else
+        radix_sorting(data);
+}
