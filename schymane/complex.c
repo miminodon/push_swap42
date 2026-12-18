@@ -12,34 +12,25 @@
 
 #include "push_swap.h"
 
-/* schym check */
-static int	node_sort(t_data *data, t_stack *a, int max_size)
+static int	node_sort(t_data *data, int max_size, int bit)
 {
-	static int	byte;
-	int			tot_nodes;
+	int	tot_nodes;
 
 	tot_nodes = 0;
 	while (tot_nodes < max_size)
 	{
-		if (((a->index >> byte) & 1) == 0)
-		{
-			if (!ra(data))
-				return (0);
-			a = a->next;
-			tot_nodes++;
-		}
-		else
+		if (((data->a->index >> bit) & 1) == 0)
 		{
 			if (!pb(data))
 				return (0);
-			tot_nodes++;
 		}
+		else
+			ra(data);
+		tot_nodes++;
 	}
-	byte++;
 	return (1);
 }
 
-/* schym check */
 int	ft_iterative_power(int nb)
 {
 	int i;
@@ -50,41 +41,33 @@ int	ft_iterative_power(int nb)
 		nb = nb / 2;
 		i++;
 	}
-	if (nb == 4)
-		return (15);
-	else if (nb == 1)
-		return (1);
-	else if (nb == 0)
-		return (0);
 	return (i);
 }
 
 int	radix_sorting(t_data *data)
 {
 	int	max_size;
-	t_stack	*a;
 	int	loops;
+	int bit;
 
-	max_size = stack_size(data->a);
-	/* schymane stp merci de jeter un coup d'oeil VITE */
-	loops = ft_iterative_power(max_size - 1);
-	if (!data->a)
-		return (0);
+	if (!data|| !data->a || !data->b)
+		return (0);	
 	if (is_sorted(data->a))
 		return (1);
+	max_size = stack_size(data->a);
+	loops = ft_iterative_power(max_size - 1);
+	bit = 0;
 	while (loops)
 	{
-		a = data->a;
-		if (!node_sort(data, max_size, a))
+		if (!node_sort(data, max_size, bit))
 			return (0);
 		while (data->b)
 		{
 			if (!pa(data))
 				return (0);
 		}
+		bit++;
 		loops--;
 	}
-	if (!is_sorted(data->a))
-		return (0);
-	return (1);
+	return (is_sorted(data->a));
 }

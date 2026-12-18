@@ -84,7 +84,7 @@ int			ft_sqrt(int n);
 int			find_chunk(t_stack *a, int min, int max);
 void		move_to_top(t_data *data, int pos, char pile);
 /*	medium */
-int			selecton_sort(t_data*data);
+int			selection_sort(t_data*data);
 void		medium_sort(t_data *data);
 /* instructions */
 int			pa(t_data *data);
@@ -107,5 +107,7 @@ void		ft_putstr_fd(const char *s, int fd);
 void		ft_putnbr_fd(int n, int fd);
 void		print_op(t_data *data, const char *name, t_op op);
 void		print_bench(t_data *data);
+/* Complex */
+int			radix_sorting(t_data *data);
 
 #endif
