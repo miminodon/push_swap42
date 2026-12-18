@@ -6,30 +6,32 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:03:48 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/15 19:03:49 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/18 14:15:18 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	pb(t_data *data)
+int	pb(t_data *data)
 {
 	if (!data)
-		return ;
+		return (0);
 	if (!push(&data->b, &data->a))
-	    return ;
+	    return (0);
 	write(1, "pb\n", 3);
 	data->ops[OP_PB]++;
     data->total_ops++;
+	return (1);
 }
 
-void	pa(t_data *data)
+int	pa(t_data *data)
 {
     if (!data)
-		return ;
+		return (0);
 	if (!push(&data->a, &data->b))
-	    return ;
+	    return (0);
 	write(1, "pa\n", 3);
 	data->ops[OP_PA]++;
     data->total_ops++;
+	return (1);
 }
