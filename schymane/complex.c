@@ -45,11 +45,17 @@ int	ft_iterative_power(int nb)
 	int i;
 
 	i = 0;
-	while (nb > 1)
+	while (nb >= 1)
 	{
 		nb = nb / 2;
 		i++;
 	}
+	if (nb == 4)
+		return (15);
+	else if (nb == 1)
+		return (1);
+	else if (nb == 0)
+		return (0);
 	return (i);
 }
 

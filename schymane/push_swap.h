@@ -84,6 +84,7 @@ int			ft_sqrt(int n);
 int			find_chunk(t_stack *a, int min, int max);
 void		move_to_top(t_data *data, int pos, char pile);
 /*	medium */
+int			selecton_sort(t_data*data);
 void		medium_sort(t_data *data);
 /* instructions */
 int			pa(t_data *data);
