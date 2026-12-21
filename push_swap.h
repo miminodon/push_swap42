@@ -6,7 +6,7 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:03:54 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/18 20:12:24 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/21 09:21:01 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,9 +69,9 @@ double		compute_disorder(t_stack *a);
 void		index_stack(t_stack *a);
 int			is_sorted(t_stack *a);
 int			stack_size(t_stack *a);
-int			swap_a(t_stack **a);
+int			swap(t_stack **a);
 int			push(t_stack **receive, t_stack **pushing);
-int			rotate_a(t_stack **a);
+int			rotate(t_stack **a);
 
 int			reverse_rotate(t_stack **a);
 
@@ -108,7 +108,7 @@ void		print_bench(t_data *data);
 #endif
 
 /* Suppression de stdio.h apres retrait des printf.
- * Suppression du prototype obsolete reverse_rotate_a_b.
+ * Suppression du prototype obsolete reverse_rotate_b.
  *
  * Harmonisation des prototypes des quatre strategies
  * qui retournent maintenant toutes un int.

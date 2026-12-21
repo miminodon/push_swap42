@@ -6,13 +6,13 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:04:21 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/15 20:16:01 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/21 09:20:03 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	swap_a(t_stack **a)
+int	swap(t_stack **a)
 {
 	t_stack	*next;
 	t_stack	*current;

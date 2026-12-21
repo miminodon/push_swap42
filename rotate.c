@@ -6,13 +6,13 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:04:07 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/15 19:04:08 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/21 09:21:01 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	rotate_a(t_stack **a)
+int	rotate(t_stack **a)
 {
 	t_stack	*aa;
 	t_stack	*dd;
@@ -23,7 +23,7 @@ int	rotate_a(t_stack **a)
 	aa = *a;
 	dd = ft_lstlast(*a);
 	if (aa->next == dd)
-		return (swap_a(a));
+		return (swap(a));
 	bb = aa->next;
 	aa->prev = dd;
 	aa->next = NULL;

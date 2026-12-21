@@ -6,7 +6,7 @@
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:04:05 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/18 14:12:16 by mgodard          ###   ########.fr       */
+/*   Updated: 2026/12/21 09:21:01 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	ra(t_data *data)
 {
 	if (!data)
 		return (0);
-	if (!rotate_a(&data->a))
+	if (!rotate(&data->a))
 		return (0);
 	write(1, "ra\n", 3);
 	data->ops[OP_RA]++;
@@ -28,7 +28,7 @@ int	rb(t_data *data)
 {
 	if (!data)
 		return (0);
-	if (!rotate_a(&data->b))
+	if (!rotate(&data->b))
 		return (0);
 	write(1, "rb\n", 3);
 	data->ops[OP_RB]++;
@@ -43,8 +43,8 @@ int	rr(t_data *data)
 
 	if (!data)
 		return (0);
-	a = rotate_a(&data->a);
-	b = rotate_a(&data->b);
+	a = rotate(&data->a);
+	b = rotate(&data->b);
 	if (!a && !b)
 		return (0);
 	write(1, "rr\n", 3);
