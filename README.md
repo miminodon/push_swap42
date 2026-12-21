@@ -63,5 +63,4 @@ valgrind --leak-check=full --show-leak-kinds=all ./push_swap --bench 2 0 1
 
 ## Informations de travail
 
-Cette version reprend le dossier schymane du commit fbd8806. Une assistance
-par IA a servi à la correction du code et à la documentation et aux tests.
+Une assistance par IA a servi à la correction du code, à la documentation et aux tests.
