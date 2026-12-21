@@ -12,17 +12,6 @@
 
 #include "push_swap.h"
 
-/* Corrections */
-/* utilisation de data->a permet examiner element sans conserver 
-	pointeur local qui risque de devenir incorrect */
-/* inversion des operations pb et ra pour bit 
-	examine pour obtenir un tri croissant */
-/* remplacement variable static int byte par int bit en param pour 
-	que radix decide quel bit examiner et node_sort gere un seul passage */
-/* deplacement tot_nodes++ en dehors de la loop pour increment 
-	seulement quand element traite */
-
-/* si on garde seulement data->a, comment garder la tete de la stack? */
 static int	node_sort(t_data *data, int max_size, int bit)
 {
 	int	tot_nodes;
@@ -36,18 +25,15 @@ static int	node_sort(t_data *data, int max_size, int bit)
 				return (0);
 		}
 		else
-		{
-			if (!ra(data))
-				return (0);
-		}
+			ra(data);
 		tot_nodes++;
 	}
 	return (1);
 }
 
-static int	ft_iterative_power(int nb)
+static int	count_bits(int nb)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (nb >= 1)
@@ -62,14 +48,14 @@ int	radix_sorting(t_data *data)
 {
 	int	max_size;
 	int	loops;
-	int bit;
+	int	bit;
 
-	if (!data|| !data->a || data->b)
+	if (!data || !data->a || data->b)
 		return (0);
 	if (is_sorted(data->a))
 		return (1);
 	max_size = stack_size(data->a);
-	loops = ft_iterative_power(max_size - 1);
+	loops = count_bits(max_size - 1);
 	bit = 0;
 	while (loops)
 	{
@@ -85,3 +71,20 @@ int	radix_sorting(t_data *data)
 	}
 	return (is_sorted(data->a));
 }
+
+/* Suppression de la verification du retour de ra.
+ * Une rotation sur un seul element ne fait rien
+ * mais ne doit pas interrompre le tri.
+ *
+ * L'ancienne verification provoquait notamment un echec
+ * avec les index 2 0 1 et 0 2 1.
+ *
+ * Renommage de ft_iterative_power en count_bits
+ * car la fonction compte le nombre de bits necessaires
+ * pour representer l'index maximal.
+ *
+ * Conservation du principe du Radix binaire :
+ * bit 0 : pb
+ * bit 1 : ra
+ * puis rapatriement de B dans A apres chaque passage.
+ */

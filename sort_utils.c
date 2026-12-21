@@ -12,36 +12,33 @@
 
 #include "push_swap.h"
 
-/* Calculer la racine carrée entière du nombre d'éléments de la pile, afin de déterminer une taille de chunk initiale */
-int ft_sqrt(int n)
+int	ft_sqrt(int n)
 {
-    long long    i;
+	long long	i;
 
-    i = 0;
-    if (n < 0)
-        return (0);
-    while ((i + 1) * (i + 1) <= n)
+	i = 0;
+	if (n < 0)
+		return (0);
+	while ((i + 1) * (i + 1) <= n)
 		i++;
-    return (i);
+	return (i);
 }
 
-/* Trouver où se situe le 1er élément appartenant au groupe que nous voulons déplacer vers B */
 int	find_chunk(t_stack *a, int min, int max)
 {
 	int	pos;
 
 	pos = 0;
-    while (a)
-    {
-        if (a->index >= min && a->index < max)
-            return (pos);
-        a = a->next;
-        pos++;
-    }
-    return (-1);
+	while (a)
+	{
+		if (a->index >= min && a->index < max)
+			return (pos);
+		a = a->next;
+		pos++;
+	}
+	return (-1);
 }
 
-/* choisit instruction en fonction pile et signe pos */
 static void	rotate_selected(t_data *data, char pile, int pos)
 {
 	if (pile == 'a')
@@ -60,10 +57,6 @@ static void	rotate_selected(t_data *data, char pile, int pos)
 	}
 }
 
-/* Déplacer le nœud situé à cette position vers le sommet 
- * t_stack **a car nous allons réellement modifier la tête de la pile 
- * 13/12, 23h47 : opti
- * 14/12, 00h55 : adaptation avec ops */
 void	move_to_top(t_data *data, int pos, char pile)
 {
 	int	size;
@@ -87,3 +80,10 @@ void	move_to_top(t_data *data, int pos, char pile)
 			pos++;
 	}
 }
+
+/* Conservation de la logique de ft_sqrt, find_chunk
+ * et move_to_top.
+ *
+ * find_chunk est maintenant egalement utilise
+ * dans selection_sort pour eviter de dupliquer le parcours.
+ */

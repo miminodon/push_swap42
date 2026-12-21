@@ -1,33 +1,35 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstadd_front.c                                  :+:      :+:    :+:   */
+/*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/14 18:42:47 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/06 20:21:44 by mgodard          ###   ########.fr       */
+/*   Created: 2026/12/15 19:03:57 by mgodard           #+#    #+#             */
+/*   Updated: 2026/12/15 19:03:58 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_lstadd_front(t_stack **lst, t_stack *new)
+int	push(t_stack **receive, t_stack **pushing)
 {
-	if (!lst || !new)
-		return ;
-	new->next = *lst;
-	*lst = new;
-}
+	t_stack	*left;
+	t_stack	*right;
+	t_stack	*scnd_right;
 
-/* new version with prev*/
-void	ft_lstadd_front(t_stack **lst, t_stack *new)
-{
-	if (!lst || !new)
-		return ;
-	new->prev = NULL;
-	new->next = *lst;
-	if (*lst)
-		(*lst)->prev = new;
-	*lst = new;
+	if (!receive || !pushing || !*pushing)
+		return (0);
+	left = *receive;
+	right = *pushing;
+	scnd_right = (*pushing)->next;
+	right->next = left;
+	if (left)
+		left->prev = right;
+	right->prev = NULL;
+	*receive = right;
+	if (scnd_right)
+		scnd_right->prev = NULL;
+	*pushing = scnd_right;
+	return (1);
 }

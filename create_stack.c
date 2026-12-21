@@ -26,7 +26,6 @@ t_stack	*ft_lstnew(int nb)
 	return (node);
 }
 
-/* obligatory doubly linked list pour faire les mouvements */
 void	ft_lstadd_back(t_stack **stk, t_stack *new)
 {
 	if (!stk || !new)
@@ -36,13 +35,10 @@ void	ft_lstadd_back(t_stack **stk, t_stack *new)
 	else
 	{
 		new->prev = ft_lstlast(*stk);
-		ft_lstlast(*stk)->next = new;
+		new->prev->next = new;
 	}
 }
 
-/* il faut partager les erreurs à make_stack et définir qui
-libère la pile quand erreur pb vient donc du type void -> int :
-0 échec et 1 réussite */
 int	create_lst(long nb, t_stack **stk)
 {
 	t_stack	*node;
@@ -85,3 +81,21 @@ t_stack	*make_stack(char **argv)
 	}
 	return (stk);
 }
+
+/* Suppression du deuxieme appel a ft_lstlast.
+ *
+ * Le dernier noeud est deja accessible avec new->prev.
+ * On reutilise donc ce pointeur pour modifier son next
+ * sans parcourir une deuxieme fois toute la liste.
+ * 
+ * Avant nous avions :
+ * new->prev = ft_lstlast(*stk);
+ * ft_lstlast(*stk)->next = new;
+ * 
+ * Maintenant on a :
+ * new->prev = ft_lstlast(*stk);
+ * new->prev->next = new;
+ * 
+ * On économise un parcours complet de la liste
+ * à chaque ajout en fin de pile non vide.
+ */

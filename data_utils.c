@@ -1,23 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstadd_back.c                                   :+:      :+:    :+:   */
+/*   data_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/14 21:22:53 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/07 09:30:46 by mgodard          ###   ########.fr       */
+/*   Created: 2026/12/15 19:03:29 by mgodard           #+#    #+#             */
+/*   Updated: 2026/12/15 19:03:30 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_lstadd_back(t_stack **stk, t_stack *new)
+void	init_data(t_data *data)
 {
-	if (!stk || !new)
+	int	i;
+
+	if (!data)
 		return ;
-	if (!*stk)
-		*stk = new;
-	else
-		ft_lstlast(*stk)->next = new;
+	data->a = NULL;
+	data->b = NULL;
+	data->disorder = 0.0;
+	data->strategy = 4;
+	data->bench = 0;
+	data->total_ops = 0;
+	i = 0;
+	while (i < OP_COUNT)
+	{
+		data->ops[i] = 0;
+		i++;
+	}
 }

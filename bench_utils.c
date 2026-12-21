@@ -52,3 +52,5 @@ void	print_op(t_data *data, const char *name, t_op op)
 	ft_putstr_fd(": ", 2);
 	ft_putnbr_fd(data->ops[op], 2);
 }
+
+/* Mise en forme et nettoyage du fichier */

@@ -12,25 +12,18 @@
 
 #include "push_swap.h"
 
-static void	print_total_ops(t_data *data)
-{
-	ft_putstr_fd("[bench] total_ops: ", 2);
-	ft_putnbr_fd(data->total_ops, 2);
-	write(2, "\n", 1);
-}
-
 static void	print_disorder(t_data *data)
 {
-    int	percent;
+	int	percent;
 
-    percent = (int)(data->disorder * 10000 + 0.5);
-    ft_putstr_fd("[bench] disorder: ", 2);
-    ft_putnbr_fd(percent / 100, 2);
-    write(2, ".", 1);
-    if (percent % 100 < 10)
-        ft_putnbr_fd(0, 2);
-    ft_putnbr_fd(percent % 100, 2);
-    write(2, "%\n", 2);
+	percent = (int)(data->disorder * 10000 + 0.5);
+	ft_putstr_fd("[bench] disorder: ", 2);
+	ft_putnbr_fd(percent / 100, 2);
+	write(2, ".", 1);
+	if (percent % 100 < 10)
+		ft_putnbr_fd(0, 2);
+	ft_putnbr_fd(percent % 100, 2);
+	write(2, "%\n", 2);
 }
 
 static void	print_ops(t_data *data)
@@ -45,7 +38,12 @@ static void	print_ops(t_data *data)
 	print_op(data, "pa", OP_PA);
 	write(2, " ", 1);
 	print_op(data, "pb", OP_PB);
-	ft_putstr_fd("\n[bench] ", 2);
+	write(2, "\n", 1);
+}
+
+static void	print_rotations(t_data *data)
+{
+	ft_putstr_fd("[bench] ", 2);
 	print_op(data, "ra", OP_RA);
 	write(2, " ", 1);
 	print_op(data, "rb", OP_RB);
@@ -87,6 +85,22 @@ void	print_bench(t_data *data)
 		return ;
 	print_disorder(data);
 	print_strategy(data);
-	print_total_ops(data);
+	ft_putstr_fd("[bench] total_ops: ", 2);
+	ft_putnbr_fd(data->total_ops, 2);
+	write(2, "\n", 1);
 	print_ops(data);
+	print_rotations(data);
 }
+
+/* Decoupage de print_ops en deux fonctions pour respecter
+ * la limite de lignes de la Norminette.
+ *
+ * print_ops : affiche les swaps et les push.
+ * print_rotations : affiche les rotations et leurs inverses.
+ *
+ * Integration de l'affichage du total dans print_bench
+ * pour conserver cinq fonctions maximum dans le fichier.
+ *
+ * Conservation de stderr pour separer les statistiques
+ * des instructions envoyees au checker.
+ */

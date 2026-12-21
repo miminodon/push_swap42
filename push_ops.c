@@ -1,32 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstnew.c                                        :+:      :+:    :+:   */
+/*   push_ops.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgodard <mgodard@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/14 18:36:19 by mgodard           #+#    #+#             */
-/*   Updated: 2026/12/06 20:22:42 by mgodard          ###   ########.fr       */
+/*   Created: 2026/12/15 19:03:48 by mgodard           #+#    #+#             */
+/*   Updated: 2026/12/18 14:15:18 by mgodard          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack	*ft_lstnew(int nb)
+int	pb(t_data *data)
 {
-	t_stack	*node;
-
-	node = malloc(sizeof(t_stack));
-	if (!node)
-		return (NULL);
-	node->value = nb;
-	node->next = NULL;
-	return (node);
+	if (!data)
+		return (0);
+	if (!push(&data->b, &data->a))
+		return (0);
+	write(1, "pb\n", 3);
+	data->ops[OP_PB]++;
+	data->total_ops++;
+	return (1);
 }
-/* int main()
+
+int	pa(t_data *data)
 {
-	t_list	*node;
-	char	*pipi = "Ceci est une strcucture";
-	node = ft_lstnew(pipi);
-	printf("%s\n", (char *)node->content);
-} */
+	if (!data)
+		return (0);
+	if (!push(&data->a, &data->b))
+		return (0);
+	write(1, "pa\n", 3);
+	data->ops[OP_PA]++;
+	data->total_ops++;
+	return (1);
+}

@@ -62,12 +62,22 @@ static void	return_to_a(t_data *data)
 	}
 }
 
-void	medium_sort(t_data *data)
+int	medium_sort(t_data *data)
 {
 	if (!data || !data->a || data->b)
-		return ;
+		return (0);
 	if (is_sorted(data->a))
-		return ;
+		return (1);
 	push_all_chunks(data);
 	return_to_a(data);
+	return (!data->b && is_sorted(data->a));
 }
+
+/* Passage de medium_sort de void a int pour harmoniser
+ * les valeurs de retour des quatre strategies.
+ *
+ * Verification que B est vide et que A est triee
+ * avant de retourner une reussite.
+ *
+ * Aucun changement dans la logique des chunks.
+ */
